@@ -1,7 +1,6 @@
 * ================== SCRIPT 3: dimensiones por grupo/modo/periodo (HORAS & USD) ==================
 clear all
 set more off
-cd "C:\Users\drake\OneDrive\Escritorio\tesis\Nueva carpeta"
 cap mkdir "outputs"
 
 * 0) Cargar viajes enriquecidos (trae mins + horas)
@@ -177,5 +176,6 @@ di as res "MATLAB -> bet_T_bop = [ `vec_bop'  ];  % util/h"
 
 * Limpieza visual (opcional)
 drop bet_T_ap bet_T_aop bet_T_bp bet_T_bop
+restore
 
 

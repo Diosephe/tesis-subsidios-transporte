@@ -1,8 +1,6 @@
 *==================== Velocidades: door-to-door vs en-vehículo ====================*
 clear all
 set more off
-cd "C:\Users\drake\OneDrive\Escritorio\tesis\Nueva carpeta"
-
 use "outputs/EMD18_trip_enriched.dta", clear
 
 * 0) Una fila por viaje y celdas del modelo
@@ -61,8 +59,6 @@ restore
 *==================== Velocidad por GRUPO con L global vs L_g ====================*
 clear all
 set more off
-cd "C:\Users\drake\OneDrive\Escritorio\tesis\Nueva carpeta"
-
 use "outputs/EMD18_trip_enriched.dta", clear
 bys id_hogar id_persona id_viaje: keep if _n==1
 keep if inlist(modo2,1,2) & inlist(periodo,1,2)
@@ -126,8 +122,6 @@ restore
 *========================================================
 clear all
 set more off
-cd "C:\Users\drake\OneDrive\Escritorio\tesis\Nueva carpeta"
-
 use "outputs/EMD18_trip_enriched.dta", clear
 
 * --- Trip-level canónico: 1 fila por viaje ---

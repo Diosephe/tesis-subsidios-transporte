@@ -6,29 +6,26 @@
 
 clear all
 macro drop _all
-capture log close
 set more off
 
-* Directorio de trabajo 
-cd "C:\Users\drake\OneDrive\Escritorio\tesis\Nueva carpeta"
-
-* (Opcional) log
+* Ejecutar desde la raíz del repositorio.
 cap mkdir "outputs"
-log using "outputs\01_nse_quint.log", text replace
+capture log close tesis_paso1
+log using "outputs/01_nse_quint.log", text replace name(tesis_paso1)
 
 *--------------------------------------------------
 	* ) IMPORTAR EXCEL (Hogar)
-	import excel "Hogar_ENMODO18.xlsx", firstrow case(lower) clear
+	import excel "Data/Hogar_ENMODO18.xlsx", firstrow case(lower) clear
 	keep id_hogar provincia_hogar partido_hogar radio_censal_hogar nse
 	save "outputs/HOGAR_limpio.dta", replace
 
 	* ) Viajes
-	import excel "Viajes_ENMODO18.xlsx", firstrow case(lower) clear
+	import excel "Data/Viajes_ENMODO18.xlsx", firstrow case(lower) clear
 	keep id_hogar id_persona id_viaje jur_origen jur_destino hora_inicio hora_final modo_des menos_2_cuadras cantidad_etapas tipo_viaje distancia_viaje_km duracion_minutos
 	save "outputs/VIAJES_limpio.dta", replace
 
 	* ) Etapas
-	import excel "Etapas_ENMODO18.xlsx", firstrow case(lower) clear
+	import excel "Data/Etapas_ENMODO18.xlsx", firstrow case(lower) clear
 	keep id_hogar id_persona id_viaje id_etapa ///
 		 vii_10_medio_transporte vii_11_cuadras_caminadas ///
 		 vii_26_cuanto_espero_el_transpor ///
@@ -292,5 +289,6 @@ di as txt "Excluidos (modo==7): " %9.0f r(N)
 *==================== Guardar la base hasta aquí ====================*
 save "outputs/EMD18_model_base_TP48_AUTO5.dta", replace
 export delimited using "outputs/EMD18_model_base_TP48_AUTO5.csv", replace
+log close tesis_paso1
 
 *========================================================

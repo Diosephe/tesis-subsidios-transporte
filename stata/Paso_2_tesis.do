@@ -2,12 +2,7 @@
 
 clear all
 macro drop _all
-capture log close
 set more off
-
-* Directorio de trabajo 
-cd "C:\Users\drake\OneDrive\Escritorio\tesis\Nueva carpeta"
-
 
 *========================================================
 * Base ya preparada (TP=4,8; Auto=5; peak/off definidos)
@@ -275,7 +270,6 @@ di as res ">> OK: outputs/EMD18_trip_enriched.dta (mins + horas) creado."
 *==================== (E7R) Velocidad simple con base refinada ====================*
 clear all
 set more off
-cd "C:\Users\drake\OneDrive\Escritorio\tesis\Nueva carpeta"
 
 use "outputs/EMD18_trip_enriched.dta", clear
 
@@ -283,7 +277,8 @@ use "outputs/EMD18_trip_enriched.dta", clear
 foreach v in dist_km dur_min periodo modo2 {
     capture confirm numeric variable `v'
     if _rc {
-        di as err "Falta `v' en EMD18_trip_enriched.dta"; exit 605
+        di as err "Falta `v' en EMD18_trip_enriched.dta."
+        exit 605
     }
 }
 

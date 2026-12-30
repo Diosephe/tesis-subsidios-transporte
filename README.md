@@ -29,7 +29,19 @@ El modelo de elección discreta nested logit incorpora congestión, heterogeneid
 
 Estas son comparaciones contrafactuales generadas por el modelo.
 
-## Archivos
+## Cómo ejecutar el proyecto
 
-- [Stata](stata/) contiene los do-files de preparación de datos. Ajusta las rutas de entrada a la ubicación de [los insumos ENMODO](Data/).
-- [Tesis_Final.m](matlab/Tesis_Final.m) contiene las optimizaciones, comparaciones y gráficos de bienestar. Usa MATLAB con Optimization Toolbox para `fmincon`.
+### Stata
+
+Abre Stata y ejecuta estos comandos. Cambia la primera ruta por la carpeta donde guardaste el repositorio.
+
+```stata
+cd "C:/ruta/tesis-subsidios-transporte"
+do run.do
+```
+
+[run.do](run.do) lee los Excel de [Data](Data/) y ejecuta los tres pasos de preparación. Los datos procesados, las tablas y el log quedan en `outputs/`. Para obtener los descriptivos de velocidad adicionales, ejecuta `do "stata/extras.do"` después de preparar los datos. [Detalle de los do-files](stata/README.md).
+
+### MATLAB
+
+En MATLAB R2024a o posterior, abre la carpeta [matlab](matlab/) y ejecuta `Tesis_Final`. La simulación usa los parámetros de calibración incluidos en el script y requiere Optimization Toolbox. El script `calibrartheta` permite revisar por separado el cálculo de las constantes del logit anidado. [Detalle de la simulación](matlab/README.md).
